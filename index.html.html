@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>聖誕晚會｜尋找伯利恆之星</title>
+<meta name="claude:search" content="聖誕晚會「尋找伯利恆之星」闖關活動的銘謝惠顧頁面。掃描 QR code 後顯示加油訊息，請玩家繼續尋找其他題目。深藍背景、星星浮水印、白色卡片。">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#0f1c45;font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;color:#33211f;text-align:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<style>
+#stars{position:fixed;inset:-40px;overflow:hidden;opacity:.2;pointer-events:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));grid-auto-rows:72px;place-items:center;font-size:30px}
+#stars span:nth-child(odd){transform:rotate(-18deg)}
+#stars span:nth-child(even){transform:translateY(36px) rotate(15deg);font-size:22px}
+</style>
+<div id="stars" aria-hidden="true"></div>
+
+<style>
+main{position:relative;width:100%;max-width:380px;background:#fffaf0;border-radius:24px;padding:36px 24px 32px;border:4px solid #e8b84a;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.icon{font-size:72px;line-height:1.2;animation:swing 2s ease-in-out infinite}
+@keyframes swing{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
+.tag{font-size:15px;color:#1d2f6f;font-weight:700;letter-spacing:1px;margin-bottom:12px}
+h1{font-size:48px;color:#b3212f;letter-spacing:6px;margin:8px 0 16px;text-indent:6px}
+p{font-size:20px;line-height:1.8}
+.next{margin-top:22px;padding:14px;border-radius:14px;background:#1d2f6f;color:#fff;font-size:19px;font-weight:700;line-height:1.6}
+.foot{margin-top:18px;font-size:26px;letter-spacing:6px}
+</style>
+<main>
+  <div class="tag">聖誕晚會<br>🌟 尋找伯利恆之星 🌟</div>
+  <div class="icon">🌠</div>
+  <h1>銘謝惠顧</h1>
+  <p>哎呀～這個禮物盒是空的！<br>不要灰心喔，大家加油 ✨</p>
+  <div class="next">💫 快去尋找其他 QR 題目吧！</div>
+  <div class="foot" aria-hidden="true">⭐✨🌟✨⭐</div>
+</main>
+
+<script>
+const box = document.getElementById('stars');
+const icons = ['⭐','🌟','✨','💫','🌠'];
+for (let i = 0; i < 400; i++) {
+  const s = document.createElement('span');
+  s.textContent = icons[i % 5];
+  box.appendChild(s);
+}
+</script>
+<style>
+#pop{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(5,10,30,.8)}
+#pop[hidden]{display:none}
+.box{width:100%;max-width:320px;background:#fffaf0;border:4px solid #e8b84a;border-radius:24px;padding:28px 20px}
+.box h2{color:#1d2f6f;font-size:24px;margin-bottom:8px}
+button.star{background:none;border:0;cursor:pointer;font-size:96px;line-height:1.4;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.15)}}
+.icon{cursor:pointer}
+.drop{position:fixed;top:-50px;z-index:10;pointer-events:none}
+</style>
+<div id="pop" role="dialog" aria-modal="true" aria-labelledby="popTitle">
+  <div class="box">
+    <h2 id="popTitle">🌟 尋找伯利恆之星 🌟</h2>
+    <button class="star" type="button" aria-label="點擊星星">⭐</button>
+    <p>點擊星星！</p>
+  </div>
+</div>
+
+<script>
+function rain(){
+  const kinds=['⭐','🌟','✨','💫','🌠'];
+  for(let i=0;i<120;i++){
+    const d=document.createElement('span');
+    d.className='drop';
+    d.setAttribute('aria-hidden','true');
+    d.textContent=kinds[i%kinds.length];
+    d.style.left=Math.random()*95+'vw';
+    d.style.fontSize=18+Math.random()*26+'px';
+    document.body.appendChild(d);
+    d.animate(
+      [{transform:'translate(0,0) rotate(0deg)'},
+       {transform:`translate(${Math.random()*120-60}px,${innerHeight+120}px) rotate(${Math.random()*720-360}deg)`}],
+      {duration:1800+Math.random()*2000,delay:Math.random()*1200,easing:'ease-in',fill:'forwards'}
+    ).onfinish=()=>d.remove();
+  }
+}
+document.querySelector('#pop .star').addEventListener('click',()=>{
+  document.getElementById('pop').hidden=true;
+  rain();
+});
+document.querySelector('.icon').addEventListener('click',rain);
+</script>
+</body>
+</html>
